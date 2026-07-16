@@ -76,6 +76,20 @@ const UI = (() => {
       </div>`;
   }
 
+  // Stretching the window back past the mobile breakpoint should close a
+  // menu left open at a narrower width, so its state doesn't linger stale
+  // for next time the hamburger becomes visible again. Registered once
+  // (not inside renderNav, which reruns on every navigation) and looks up
+  // #mobileMenu/#hamburgerBtn fresh each time since renderNav replaces them.
+  const desktopMq = window.matchMedia('(min-width: 881px)');
+  desktopMq.addEventListener('change', (e) => {
+    if (!e.matches) return;
+    const m = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburgerBtn');
+    if (m) m.classList.remove('open');
+    if (btn) btn.textContent = '☰';
+  });
+
   function renderFooter(show) {
     const f = document.getElementById('footer');
     if (!show) { f.innerHTML = ''; return; }

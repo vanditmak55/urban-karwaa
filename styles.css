@@ -612,6 +612,15 @@ input.invalid:focus { box-shadow:0 0 0 3px rgba(204,34,34,.12); }
   transition: max-height .35s cubic-bezier(.22,.68,0,1.1);
 }
 .mobile-menu.open { display: flex; max-height: 500px; }
+/* Once the viewport is wide enough for the desktop nav-links, the mobile
+   dropdown must not stay open just because it was toggled at a narrower
+   width before the window was stretched — the hamburger button itself is
+   already hidden here via the (max-width: 880px) rule above, so a
+   lingering .open panel would show mobile-only links with no way to
+   close them. */
+@media (min-width: 881px) {
+  .mobile-menu.open { display: none; max-height: 0; }
+}
 
 /* ---------- boarding pass / commuter pass ---------- */
 .boarding-pass {
