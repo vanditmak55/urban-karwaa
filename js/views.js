@@ -162,7 +162,7 @@ const Views = (() => {
               <rect x="4.9" y="2.4" width="4.2" height="0.9" fill="#432a15"></rect>
             </g>
           </defs>
-          <g transform="translate(0, 50)">
+          <g transform="translate(0, 25)">
           <path class="hero-route-path" d="M 4 100 C 70 70, 130 15, 220 45 C 310 75, 370 100, 430 90 C 520 72, 540 25, 630 15 C 720 5, 760 55, 840 60 C 900 64, 930 45, 996 40" />
           <circle class="hero-stop" cx="220" cy="45" r="5"></circle>
           <circle class="hero-stop" cx="840" cy="60" r="6"></circle>
@@ -453,7 +453,7 @@ const Views = (() => {
             ${a.coverImage ? `<div class="article-cover"><img src="${E(a.coverImage)}" alt="" /></div>` : `<div class="article-cover placeholder"><span>📄</span></div>`}
             <div class="article-card-body">
               <div class="article-meta">
-                <span class="muted" style="font-size:11px">${new Date(a.publishedAt || a.createdAt).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' })}</span>
+                <span class="muted article-date">${new Date(a.publishedAt || a.createdAt).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' })}</span>
               </div>
               <h3 class="article-title">${E(a.title)}</h3>
               <p class="article-summary muted">${E((a.summary || '').length > 100 ? a.summary.slice(0,100) + '…' : (a.summary || ''))}</p>

@@ -52,7 +52,7 @@ Views.articles = async function () {
         ${a.coverImage ? `<div class="article-cover"><img src="${E(a.coverImage)}" alt="" /></div>` : `<div class="article-cover placeholder"><span>📄</span></div>`}
         <div class="article-card-body">
           <div class="article-meta">
-            <span class="muted" style="font-size:11px">${_fmtDate(a.publishedAt || a.createdAt)}</span>
+            <span class="muted article-date">${_fmtDate(a.publishedAt || a.createdAt)}</span>
           </div>
           <h3 class="article-title">${E(a.title)}</h3>
           <p class="article-summary muted">${E(_truncate(a.summary))}</p>
