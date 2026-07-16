@@ -128,7 +128,6 @@ const Views = (() => {
         <div class="container">
           <div class="hero-inner">
             <div class="hero-text">
-              <div class="hero-accent hero-animate"></div>
               ${first ? `<div class="eyebrow hero-animate">Welcome back, ${E(first)}</div>` : `<div class="eyebrow hero-animate">Urban Karwaa &middot; Commute, calmly</div>`}
               <h1 class="hero-animate">A calmer way<br/>to work.</h1>
               <p class="lead hero-animate">Thoughtfully designed commutes for everyday professionals. Reserve a seat, track live, ride in comfort.</p>

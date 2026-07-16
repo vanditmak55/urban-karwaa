@@ -120,13 +120,20 @@ button { font-family: inherit; cursor: pointer; }
 .hidden { display: none !important; }
 
 /* ---------- navbar ---------- */
+/* Sticky lives on #navbar (the <header>), not .nav itself -- .nav's own
+   containing block would otherwise be exactly its own height (header
+   wraps it with no extra room), which gives position:sticky nowhere to
+   "stick" and the bar just scrolls away immediately. #navbar's containing
+   block is body, which is tall enough for it to actually stay pinned. */
+#navbar {
+  position: sticky; top: 0; z-index: 50;
+}
 .nav {
   position: relative;
   background: #fff;
   color: var(--graphite);
-  position: sticky; top: 0; z-index: 50;
   box-shadow: 0 1px 0 var(--warm-grey);
-  transition: box-shadow .25s ease;
+  transition: box-shadow .25s ease, background-color .3s ease;
 }
 .nav::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px;
@@ -135,6 +142,24 @@ button { font-family: inherit; cursor: pointer; }
 }
 .nav.nav-scrolled { box-shadow: 0 6px 20px rgba(43,24,26,.1); }
 .nav.nav-scrolled::after { opacity: 1; }
+
+/* While the home hero sits right under it, the nav blends into the hero
+   photo instead of sitting on a solid white bar above it -- tucked in via
+   .hero's negative margin below -- then solidifies once scrolled past. */
+.nav.nav-on-hero:not(.nav-scrolled):not(.menu-open) {
+  background: transparent;
+  box-shadow: none;
+}
+.nav.nav-on-hero:not(.nav-scrolled):not(.menu-open)::after { opacity: 0; }
+.nav.nav-on-hero:not(.nav-scrolled):not(.menu-open) .brand img { filter: brightness(0) invert(1); }
+.nav.nav-on-hero:not(.nav-scrolled):not(.menu-open) .brand-name { color: #fff; }
+.nav.nav-on-hero:not(.nav-scrolled):not(.menu-open) .brand-sub { color: rgba(255,255,255,.72); }
+.nav.nav-on-hero:not(.nav-scrolled):not(.menu-open) .nav-links a,
+.nav.nav-on-hero:not(.nav-scrolled):not(.menu-open) .nav-links button.linkbtn { color: #fff; }
+.nav.nav-on-hero:not(.nav-scrolled):not(.menu-open) .nav-links a:hover,
+.nav.nav-on-hero:not(.nav-scrolled):not(.menu-open) .nav-links button.linkbtn:hover { background: rgba(255,255,255,.16); color: #fff; }
+.nav.nav-on-hero:not(.nav-scrolled):not(.menu-open) .hamburger { background: rgba(255,255,255,.18); color: #fff; }
+.nav.nav-on-hero:not(.nav-scrolled):not(.menu-open) .account span { color: #fff; }
 .nav-inner {
   max-width: 1180px; margin: 0 auto; padding: 0 24px;
   height: 74px; display: flex; align-items: center; gap: 8px;
@@ -143,15 +168,22 @@ button { font-family: inherit; cursor: pointer; }
 .nav.nav-scrolled .nav-inner { height: 60px; }
 .nav.nav-scrolled .brand img { width: 42px; height: 42px; }
 .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-.brand img { width: 52px; height: 52px; border-radius: 8px; background:#fff; padding:2px; object-fit: contain; transition: width .25s ease, height .25s ease; }
+/* brightness(0) flattens the icon's own colours (graphite outline + orange
+   accent) to solid black, ignoring the transparent PNG's alpha only --
+   invert(1) on top of that flips it to solid white for the hero state. */
+.brand img {
+  width: 52px; height: 52px; object-fit: contain;
+  transition: width .25s ease, height .25s ease, filter .3s ease;
+  filter: brightness(0);
+}
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
-.brand-name { font-weight: 800; font-size: 19px; letter-spacing: .2px; color: var(--ink); }
-.brand-sub { font-size: 11px; font-weight: 600; letter-spacing: .3px; color: var(--ink-soft); }
+.brand-name { font-weight: 800; font-size: 19px; letter-spacing: .2px; color: var(--ink); transition: color .3s ease; }
+.brand-sub { font-size: 11px; font-weight: 600; letter-spacing: .3px; color: var(--ink-soft); transition: color .3s ease; }
 .nav-spacer { flex: 1; }
 .nav-links { display: flex; align-items: center; gap: 6px; }
 .nav-links a, .nav-links button.linkbtn {
   color: var(--ink); background: none; border: none; font-size: 14px; font-weight: 600;
-  padding: 10px 14px; border-radius: 10px; transition: background .15s, color .15s;
+  padding: 10px 14px; border-radius: 10px; transition: background .3s ease, color .3s ease;
 }
 .nav-links a:hover, .nav-links button.linkbtn:hover { background: var(--blush); color: var(--terracotta-dark); }
 .account { display: flex; align-items: center; gap: 8px; }
@@ -161,7 +193,7 @@ button { font-family: inherit; cursor: pointer; }
   display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;
 }
 .icon-btn { background: var(--warm-grey); border:none; color:var(--graphite); width:36px;height:36px;border-radius:8px; display:flex;align-items:center;justify-content:center;}
-.hamburger { display:none; background:var(--warm-grey); border:none; color:var(--graphite); width:40px;height:40px;border-radius:8px;font-size:20px;}
+.hamburger { display:none; background:var(--warm-grey); border:none; color:var(--graphite); width:40px;height:40px;border-radius:8px;font-size:20px; transition: background .3s ease, color .3s ease; }
 .mobile-menu { display:none; flex-direction:column; background:#fff; border-top:1px solid var(--warm-grey); }
 .mobile-menu a, .mobile-menu button { color:var(--graphite);background:none;border:none;text-align:left;padding:14px 24px;font-size:15px;border-top:1px solid var(--warm-grey);}
 .mobile-menu.open { display:flex; }
@@ -178,6 +210,11 @@ button { font-family: inherit; cursor: pointer; }
   min-height: min(94vh, 840px);
   background: var(--sky-gradient);
   padding: 0;
+  /* Tucks the hero up under the nav's own 74px-tall box (#app is a flex
+     item, so this doesn't collapse further up into the header) -- lets
+     the transparent .nav-on-hero bar float directly over the photo
+     instead of sitting on a solid strip above it. */
+  margin-top: -74px;
 }
 .hero-media {
   position: absolute; top: 0; right: 0; bottom: 0; width: 62%; z-index: 0;
@@ -216,7 +253,6 @@ button { font-family: inherit; cursor: pointer; }
   text-shadow: 0 4px 24px rgba(20,8,14,.35);
 }
 .hero p.lead { font-size: 17.5px; color: rgba(255,255,255,.86); max-width: 460px; line-height: 1.6; }
-.hero-accent { width: 40px; height: 3px; background: var(--horizon); border-radius: 2px; margin-bottom: 8px; }
 
 /* perspective road + route line + travelling shuttle glyph. Sits between the
    hero and "Our Purpose" as its own full-width strip (not inside .hero, so
@@ -296,7 +332,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; border: 1px solid var(--warm-grey); }
 .card-pad { padding: 18px; }
-.route-card { width: 360px; border-radius: 20px; transition: transform .15s ease, box-shadow .15s ease; }
+.route-card { width: 360px; max-width: 100%; border-radius: 20px; transition: transform .15s ease, box-shadow .15s ease; }
 .route-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 @keyframes pulseRing {
   0%   { box-shadow: 0 0 0 0 rgba(226,84,58,.45); }
@@ -522,9 +558,9 @@ input.invalid:focus { box-shadow:0 0 0 3px rgba(204,34,34,.12); }
 .page-title { font-size: 26px; font-weight: 800; margin: 6px 0 18px; color: var(--ink); }
 
 /* ---------- seat map ---------- */
-.seatmap { border:1.5px solid var(--hairline); border-radius: 18px; padding: 14px; background: var(--ivory); }
+.seatmap { border:1.5px solid var(--hairline); border-radius: 18px; padding: 14px; background: var(--ivory); overflow-x: auto; }
 .seatmap .front { display:flex; justify-content:space-between; align-items:center; font-size:10px; font-weight:800; color:var(--ink-soft); letter-spacing:1px; margin-bottom:10px; border-bottom:1px solid var(--hairline); padding-bottom:8px;}
-.seat-row { display:flex; justify-content:center; gap:8px; margin-bottom:10px; }
+.seat-row { display:flex; justify-content:center; gap:8px; margin-bottom:10px; width: max-content; min-width: 100%; }
 .seat { width:46px; height:50px; border-radius:10px; border:1.5px solid var(--stone); background:#fff; color:var(--graphite);
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; font-size:9px; font-weight:700; cursor:pointer; transition:transform .08s ease, background .12s ease; }
 .seat:not(.taken):not(.gap):hover { transform:translateY(-1px); border-color:var(--terracotta); }
@@ -774,6 +810,17 @@ input.invalid:focus { box-shadow:0 0 0 3px rgba(204,34,34,.12); }
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 24px;
+}
+
+/* Home preview always shows exactly 2 articles -- auto-fill still reserves
+   a 3rd empty track at this container's width, which shoves the real pair
+   to the left with a dead gap on the right. Pin it to exactly 2 equal
+   columns instead so the pair always spans the full width, edge to edge. */
+#homeArticles {
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (max-width: 600px) {
+  #homeArticles { grid-template-columns: 1fr; }
 }
 
 .article-card {

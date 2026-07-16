@@ -66,7 +66,7 @@ const UI = (() => {
             <button class="btn sm" onclick="navigate('/survey')">Inquire Here</button>
             ${account}
           </div>
-          <button class="hamburger" id="hamburgerBtn" onclick="(function(){const m=document.getElementById('mobileMenu');m.classList.toggle('open');document.getElementById('hamburgerBtn').textContent=m.classList.contains('open')?'✕':'☰';})()">☰</button>
+          <button class="hamburger" id="hamburgerBtn" onclick="(function(){const m=document.getElementById('mobileMenu');const open=m.classList.toggle('open');document.getElementById('hamburgerBtn').textContent=open?'✕':'☰';document.querySelector('.nav').classList.toggle('menu-open',open);})()">☰</button>
         </div>
         <div id="mobileMenu" class="mobile-menu">
           <button onclick="navigate('/')">Home</button>
@@ -86,8 +86,10 @@ const UI = (() => {
     if (!e.matches) return;
     const m = document.getElementById('mobileMenu');
     const btn = document.getElementById('hamburgerBtn');
+    const navEl = document.querySelector('.nav');
     if (m) m.classList.remove('open');
     if (btn) btn.textContent = '☰';
+    if (navEl) navEl.classList.remove('menu-open');
   });
 
   function renderFooter(show) {
@@ -231,11 +233,20 @@ const UI = (() => {
   window._finishProgress = finishProgress;
 
   // ---------------- scroll effects (nav shrink + hero parallax) ----------------
+  // Nav goes transparent (white text) while a .hero section sits under it —
+  // only the home page has one — then solidifies once scrolled past it.
+  // Synced on every mount (not just on scroll) so it's correct immediately,
+  // before the user has scrolled at all.
+  function syncNavOnHero() {
+    const navEl = document.querySelector('.nav');
+    if (!navEl) return;
+    navEl.classList.toggle('nav-on-hero', !!document.querySelector('.hero'));
+    navEl.classList.toggle('nav-scrolled', window.scrollY > 8);
+  }
   if (!reducedMotion) {
     let ticking = false;
     const applyScrollEffects = () => {
-      const navEl = document.querySelector('.nav');
-      if (navEl) navEl.classList.toggle('nav-scrolled', window.scrollY > 8);
+      syncNavOnHero();
       const hero = document.querySelector('.hero');
       if (hero) {
         const rect = hero.getBoundingClientRect();
@@ -281,6 +292,7 @@ const UI = (() => {
       if (typeof node === 'string') app.innerHTML = node;
       else app.appendChild(node);
       window.scrollTo(0, 0);
+      syncNavOnHero();
       requestAnimationFrame(() => {
         app.classList.remove('page-fading');
         finishProgress();
