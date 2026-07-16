@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Every route is served from index.html at its own (possibly nested) URL
+       (see serve.py's SPA fallback), so relative asset/script paths would
+       otherwise resolve against that nested path instead of the site root
+       once client-side navigation changes location.pathname. Pinning the
+       base here keeps every relative href/src -- including ones inserted by
+       JS after navigation -- resolving from the root. -->
+  <base href="/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Karwaa — A calmer way to work</title>
+  <meta name="description" content="Thoughtfully designed commutes for Ahmedabad's everyday professionals. Reserve a seat, track live, ride in comfort." />
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Supabase JS SDK (auth + database + realtime) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Google Maps JS (tracking, places, directions, geometry) -->
+  <script>
+    window.MAPS_API_KEY = 'AIzaSyCPUgNWq1Uvx5G6HVEgIoj1BGz9bSH-fb0';
+    window._mapsReady = false;
+    window._mapsFailed = false;
+    window._mapsReadyCallbacks = [];
+    window._mapsErrorCallbacks = [];
+    window.initMapsReady = function() {
+      window._mapsReady = true;
+      window._mapsReadyCallbacks.forEach(fn => fn());
+      window._mapsReadyCallbacks = [];
+    };
+    window.gm_authFailure = function() {
+      window._mapsFailed = true;
+      window._mapsErrorCallbacks.forEach(fn => fn());
+      window._mapsErrorCallbacks = [];
+    };
+    window.onMapsReady = function(fn) {
+      if (window._mapsReady) fn(); else window._mapsReadyCallbacks.push(fn);
+    };
+    window.onMapsError = function(fn) {
+      if (window._mapsFailed) fn(); else window._mapsErrorCallbacks.push(fn);
+    };
+  </script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCPUgNWq1Uvx5G6HVEgIoj1BGz9bSH-fb0&libraries=places,geometry&loading=async&callback=initMapsReady"></script>
+</head>
+<body>
+  <header id="navbar"></header>
+  <main id="app"><div class="loading"><div class="spinner"></div></div></main>
+  <footer id="footer"></footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/views2.js"></script>
+  <script src="js/views3.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

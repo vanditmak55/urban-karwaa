@@ -1,0 +1,20 @@
+# SSL certs (generated locally for dev HTTPS)
+cert.pem
+key.pem
+
+# Logs
+server.log
+*.log
+
+# macOS
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local tooling settings (not part of the site)
+.claude/
+
+# Vercel
+.vercel/
