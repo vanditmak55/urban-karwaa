@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 160" width="620" height="160" role="img" aria-label="Urban Karwaa — A Piark Tech Company">
+  <g transform="translate(-32 12) scale(0.12)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="337" y="26" width="912" height="964" rx="230" stroke="#4D5661" stroke-width="42"/>
+    <path d="M492 395 L565 700 Q585 770 660 772 L900 772 Q970 772 970 840 L970 975" stroke="#4D5661" stroke-width="84"/>
+    <line x1="945" y1="188" x2="1070" y2="188" stroke="#E76735" stroke-width="40"/>
+  </g>
+  <text x="150" y="80" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="52" letter-spacing="-1.5">
+    <tspan fill="#2F3337">Urban</tspan><tspan fill="#D06A48" dx="12">Karwaa</tspan>
+  </text>
+  <text x="152" y="116" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="22" fill="#2F3337">A Piark Tech Company</text>
+</svg>

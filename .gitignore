@@ -1,20 +1,10 @@
-# SSL certs (generated locally for dev HTTPS)
-cert.pem
-key.pem
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+urban karwaa redesign 2/includes/config.php
 
-# Logs
-server.log
+# Local only
 *.log
-
-# macOS
-.DS_Store
-
-# Python cache
-__pycache__/
-*.pyc
-
-# Local tooling settings (not part of the site)
-.claude/
-
-# Vercel
-.vercel/
+.claude/*
+!.claude/skills/

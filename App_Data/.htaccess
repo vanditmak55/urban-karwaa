@@ -1,0 +1,39 @@
+RewriteEngine On
+
+# --- Old URL -> new clean URL (external 301 redirects, GET/HEAD only so a
+# POST to a .php file is never redirected and never loses its body) ---
+# These match against THE_REQUEST (the client's ORIGINAL request line),
+# not REQUEST_URI/REQUEST_FILENAME, because those get mutated by the
+# internal rewrites below — and in per-directory (.htaccess) context,
+# mod_rewrite re-runs this whole file after every internal rewrite. Using
+# THE_REQUEST means these redirect rules never fire a second time on their
+# own rewritten output. NE (noescape) keeps already-%-encoded characters
+# (e.g. %20 in a folder name) from being escaped again into %2520.
+
+# Old ?slug= links -> /blog/<slug>
+RewriteCond %{REQUEST_METHOD} GET [OR]
+RewriteCond %{REQUEST_METHOD} HEAD
+RewriteCond %{THE_REQUEST} \s(/.*)?/blog-details\.php\?slug=([^\s&]+)
+RewriteRule ^ %1/blog/%2? [L,R=301,NE]
+
+# index.php -> site root
+RewriteCond %{REQUEST_METHOD} GET [OR]
+RewriteCond %{REQUEST_METHOD} HEAD
+RewriteCond %{THE_REQUEST} \s(/.*)?/index\.php[\s?]
+RewriteRule ^ %1/ [L,R=301,NE]
+
+# The public pages' *.php -> clean, extensionless URL
+RewriteCond %{REQUEST_METHOD} GET [OR]
+RewriteCond %{REQUEST_METHOD} HEAD
+RewriteCond %{THE_REQUEST} \s(/.*)?/(about|contact|faq|privacy-policy|terms-conditions|blog-list-right)\.php[\s?]
+RewriteRule ^ %1/%2 [L,R=301,NE]
+
+# --- New clean URL -> underlying file (internal rewrites, URL stays as-is) ---
+
+# /blog/<slug> -> blog-details.php?slug=<slug>
+RewriteRule ^blog/([^/]+)/?$ blog-details.php?slug=$1 [L,QSA]
+
+# /about, /contact, etc. -> about.php, contact.php, etc.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(about|contact|faq|privacy-policy|terms-conditions|blog-list-right)/?$ $1.php [L,QSA]
