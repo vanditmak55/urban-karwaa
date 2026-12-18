@@ -10,11 +10,6 @@ if (preg_match('#(^|[/\\\\])\.|~\d|^/+App_Data([/\\\\]|$)|web\.config#i', $uri))
     exit('Forbidden');
 }
 
-if ($uri === '/home') {
-    header('Location: /', true, 301);
-    exit;
-}
-
 // Serve existing files (css/js/images/*.php/etc.) as-is.
 if ($uri !== '/' && file_exists(__DIR__ . $uri) && !is_dir(__DIR__ . $uri)) {
     return false;
@@ -25,7 +20,8 @@ if ($uri === '/sitemap.xml') {
     return true;
 }
 
-if ($uri === '/') {
+// /home answers 200 (never redirects): browsers hold the old permanent redirect from / to /home.
+if ($uri === '/' || $uri === '/home') {
     $_SERVER['SCRIPT_NAME'] = '/index.php';
     require __DIR__ . '/index.php';
     return true;
