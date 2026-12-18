@@ -5,9 +5,9 @@ include 'includes/header.php';
         <section class="page-header">
             <div class="page-header__bg" style="background-image: url(assets/images/urban-karwaa/blog-list-hero.png);"></div><!-- /.page-header__bg -->
             <div class="container">
-                <h2 class="page-header__title bw-split-in-right"> Contact Us</h2>
+                <h1 class="page-header__title bw-split-in-right"> Contact Us</h1>
                 <ul class="hyperfly-breadcrumb list-unstyled">
-                    <li><a href="index.php">Urban Karwaa</a></li>
+                    <li><a href="./">Urban Karwaa</a></li>
                     <li><span> Contact Us</span></li>
                 </ul><!-- /.thm-breadcrumb list-unstyled -->
             </div><!-- /.container -->
@@ -22,17 +22,6 @@ include 'includes/header.php';
                                 Seamless Travel, One<br> Call Away – Reach Out<br> Today
                             </h3>
                             <div class="row gutter-y-30">
-                                <div class="col-md-6" data-aos="fade-up" data-aos-delay="00">
-                                    <div class="contact-three__item">
-                                        <div class="contact-three__item__icon">
-                                            <i aria-hidden="true" class="icon-location"></i>
-                                        </div>
-                                        <h4 class="contact-three__item__title">Location</h4>
-                                        <p class="contact-three__item__text">
-                                            19 Washington Square N, New<br> York, NY 10011, USA
-                                        </p>
-                                    </div>
-                                </div><!-- col-md-6 -->
                                 <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
                                     <div class="contact-three__item">
                                         <div class="contact-three__item__icon">
@@ -40,20 +29,7 @@ include 'includes/header.php';
                                         </div>
                                         <h4 class="contact-three__item__title">Support</h4>
                                         <p class="contact-three__item__text">
-                                            <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a><br>
-                                            <a href="www.hyperinfo.html">www.hyperinfo.com</a>
-                                        </p>
-                                    </div>
-                                </div><!-- col-md-6 -->
-                                <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
-                                    <div class="contact-three__item">
-                                        <div class="contact-three__item__icon">
-                                            <i aria-hidden="true" class="icon-call"></i>
-                                        </div>
-                                        <h4 class="contact-three__item__title">Get In Touch</h4>
-                                        <p class="contact-three__item__text">
-                                            <a href="tel:+12345268880">+1 (234) 526 8880</a><br>
-                                            <a href="tel:+15637895550">+1 (563) 789 5550</a>
+                                            <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a>
                                         </p>
                                     </div>
                                 </div><!-- col-md-6 -->
@@ -95,7 +71,7 @@ include 'includes/header.php';
                             </div><!-- /.booking-form__group -->
                             <div class="booking-form__group">
                                 <label for="bookingEmail">Email <span class="booking-form__required">*</span></label>
-                                <input type="email" id="bookingEmail" name="email" placeholder="you@example.com" required>
+                                <input type="email" id="bookingEmail" name="email" placeholder="Your email address" required>
                             </div><!-- /.booking-form__group -->
                             <div class="booking-form__group">
                                 <label for="bookingMobile">Mobile Number <span class="booking-form__required">*</span></label>

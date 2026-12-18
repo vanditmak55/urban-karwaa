@@ -254,6 +254,10 @@ window.onMapsReady = function (cb) {
     });
   };
 
+  function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
   const drawFares = () => {
     let html = '';
     for (let i = 0; i < stops.length; i++)
@@ -262,8 +266,8 @@ window.onMapsReady = function (cb) {
         if (!(a.name || '').trim() || !(b.name || '').trim()) continue;
         const key = `${a._uid}|${b._uid}`;
         html += `<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">
-          <span style="flex:1;font-size:13px">${a.name} → ${b.name}</span>
-          <input type="number" min="0" placeholder="₹" value="${fares[key] ?? ''}" data-fk="${key}" style="width:120px"></div>`;
+          <span style="flex:1;font-size:13px">${esc(a.name)} → ${esc(b.name)}</span>
+          <input type="number" min="0" placeholder="₹" value="${esc(fares[key])}" data-fk="${key}" style="width:120px"></div>`;
       }
     faresBox.innerHTML = html || `<div class="muted" style="font-size:12px">Add at least two named stops to set segment prices.</div>`;
     faresBox.querySelectorAll('input[data-fk]').forEach(inp => inp.oninput = () => {
@@ -279,10 +283,10 @@ window.onMapsReady = function (cb) {
       row.style.cssText = 'display:flex;gap:6px;margin-bottom:8px;align-items:center;flex-wrap:wrap';
       row.innerHTML = `
         <span class="muted" style="min-width:16px">${i + 1}</span>
-        <input placeholder="Stop name (type to search)" value="${s.name || ''}" data-f="name" style="flex:2;min-width:180px">
-        <input placeholder="Lat" value="${s.lat ?? ''}" data-f="lat" style="flex:1;min-width:90px">
-        <input placeholder="Lng" value="${s.lng ?? ''}" data-f="lng" style="flex:1;min-width:90px">
-        <input placeholder="ETA min" value="${s.offsetMinutes ?? 0}" data-f="offsetMinutes" style="width:80px">
+        <input placeholder="Stop name (type to search)" value="${esc(s.name)}" data-f="name" style="flex:2;min-width:180px">
+        <input placeholder="Lat" value="${esc(s.lat)}" data-f="lat" style="flex:1;min-width:90px">
+        <input placeholder="Lng" value="${esc(s.lng)}" data-f="lng" style="flex:1;min-width:90px">
+        <input placeholder="ETA min" value="${esc(s.offsetMinutes ?? 0)}" data-f="offsetMinutes" style="width:80px">
         <button type="button" class="btn sm danger" data-del>✕</button>`;
 
       row.querySelectorAll('input[data-f]').forEach(inp => {
@@ -333,7 +337,7 @@ window.onMapsReady = function (cb) {
   const showDrv = () => {
     const d = driversData.find(x => x.id === drvSel.value);
     drvInfo.innerHTML = d
-      ? `Phone: ${d.phoneNumber || '—'} · Vehicle: ${d.vehicleDetails || '—'} · ${(d.seatLayout || []).reduce((a, b) => a + b, 0)} seats`
+      ? `Phone: ${esc(d.phoneNumber || '—')} · Vehicle: ${esc(d.vehicleDetails || '—')} · ${(d.seatLayout || []).reduce((a, b) => a + b, 0)} seats`
       : 'Unassigned — this route will not appear for any driver until you assign one.';
   };
   drvSel.onchange = showDrv; showDrv();

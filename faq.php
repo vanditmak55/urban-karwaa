@@ -5,9 +5,9 @@ include 'includes/header.php';
         <section class="page-header">
             <div class="page-header__bg" style="background-image: url(assets/images/urban-karwaa/blog-list-hero.png);"></div><!-- /.page-header__bg -->
             <div class="container">
-                <h2 class="page-header__title bw-split-in-right">Faqs</h2>
+                <h1 class="page-header__title bw-split-in-right">Faqs</h1>
                 <ul class="hyperfly-breadcrumb list-unstyled">
-                    <li><a href="index.php">Urban Karwaa</a></li>
+                    <li><a href="./">Urban Karwaa</a></li>
                     <li><span>Faqs</span></li>
                 </ul><!-- /.thm-breadcrumb list-unstyled -->
             </div><!-- /.container -->
@@ -101,8 +101,7 @@ include 'includes/header.php';
                                 <div class="accrodion-content">
                                     <div class="inner">
                                         <p>
-                                            Shuttles run on fixed morning and evening timings aligned to standard office hours. [Insert actual first-pickup
-                                            and last-drop times.] Corporate contracts can set custom timings for their team.
+                                            Shuttles run on fixed morning and evening timings aligned to standard office hours. Email us at <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a> for the timings on your route. Corporate contracts can set custom timings for their team.
                                         </p>
                                     </div><!-- /.accordian-content -->
                                 </div>
@@ -120,8 +119,7 @@ include 'includes/header.php';
                                 <div class="accrodion-content">
                                     <div class="inner">
                                         <p>
-                                            [Insert real cancellation/reschedule policy — e.g. how many hours' notice is required, and how to do it (app,
-                                            call, WhatsApp).]
+                                            Please email us at <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a> for cancellation and rescheduling details.
                                         </p>
                                     </div><!-- /.accordian-content -->
                                 </div>
@@ -137,8 +135,7 @@ include 'includes/header.php';
                                 <div class="accrodion-content">
                                     <div class="inner">
                                         <p>
-                                            [Insert real safety measures — e.g. verified drivers, vehicle inspections, live tracking, emergency contact
-                                            process.]
+                                            Please email us at <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a> for details of our safety measures.
                                         </p>
                                     </div><!-- /.accordian-content -->
                                 </div>
@@ -154,8 +151,7 @@ include 'includes/header.php';
                                 <div class="accrodion-content">
                                     <div class="inner">
                                         <p>
-                                            [Insert accepted payment methods — e.g. UPI, card, net banking — and whether billing is prepaid or monthly
-                                            invoicing.]
+                                            Please email us at <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a> for the payment methods available for your pass.
                                         </p>
                                     </div><!-- /.accordian-content -->
                                 </div>
@@ -171,7 +167,7 @@ include 'includes/header.php';
                                 <div class="accrodion-content">
                                     <div class="inner">
                                         <p>
-                                            [Insert real corporate billing process — e.g. monthly consolidated invoice, GST details, payment terms.]
+                                            Please email us at <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a> for corporate billing and invoicing details.
                                         </p>
                                     </div><!-- /.accordian-content -->
                                 </div>
@@ -187,8 +183,7 @@ include 'includes/header.php';
                                 <div class="accrodion-content">
                                     <div class="inner">
                                         <p>
-                                            [Insert real service-recovery policy — e.g. how riders are notified, backup vehicle process, how to report an
-                                            issue.]
+                                            Please email us at <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a> for help if your shuttle is late or does not arrive.
                                         </p>
                                     </div><!-- /.accordian-content -->
                                 </div>
@@ -199,12 +194,6 @@ include 'includes/header.php';
             </div>
             <div class="faq-three__image">
                 <img src="assets/images/urban-karwaa/van-about-side.png" alt="about-4-image">
-                <ul class="faq-three__image__list">
-                    <li data-aos="fade-up" data-aos-delay="000"><i aria-hidden="true" class="fas fa-map-marker-alt"></i>Positioning Flight/Empty leg</li>
-                    <li data-aos="fade-up" data-aos-delay="100"><i aria-hidden="true" class="fas fa-map-marker-alt"></i>Flight with passenger from home base</li>
-                    <li data-aos="fade-up" data-aos-delay="200"><i aria-hidden="true" class="fas fa-map-marker-alt"></i>Positioning Flight to pickup next passenger</li>
-                    <li data-aos="fade-up" data-aos-delay="300"><i aria-hidden="true" class="fas fa-map-marker-alt"></i>Flight with passenger back to base</li>
-                </ul>
             </div>
         </section>
 <?php include 'includes/footer.php'; ?>

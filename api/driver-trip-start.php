@@ -14,6 +14,8 @@ try {
     $route = $routes[0] ?? null;
     if (!$route) { http_response_code(404); echo json_encode(['error' => 'Route not found']); exit; }
 
+    if (!driver_can_access_route($route)) { http_response_code(403); echo json_encode(['error' => 'You are not assigned to this route.']); exit; }
+
     $userId = $_SESSION['driver']['id'];
     $driverRows = sb_select('drivers', 'select=*&id=eq.' . urlencode($userId));
     $driver = $driverRows[0] ?? null;
@@ -28,5 +30,6 @@ try {
     echo json_encode(['tripId' => $tripId]);
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['error' => $e->getMessage()]);
+    error_log($e->getMessage());
+    echo json_encode(['error' => 'Something went wrong. Please try again.']);
 }

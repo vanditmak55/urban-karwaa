@@ -10,6 +10,11 @@ if (preg_match('#(^|[/\\\\])\.|~\d|^/+App_Data([/\\\\]|$)|web\.config#i', $uri))
     exit('Forbidden');
 }
 
+if ($uri === '/home') {
+    header('Location: /', true, 301);
+    exit;
+}
+
 // Serve existing files (css/js/images/*.php/etc.) as-is.
 if ($uri !== '/' && file_exists(__DIR__ . $uri) && !is_dir(__DIR__ . $uri)) {
     return false;
@@ -20,7 +25,7 @@ if ($uri === '/sitemap.xml') {
     return true;
 }
 
-if ($uri === '/' || $uri === '/home') {
+if ($uri === '/') {
     $_SERVER['SCRIPT_NAME'] = '/index.php';
     require __DIR__ . '/index.php';
     return true;
@@ -41,4 +46,6 @@ if (in_array($trimmed, $pages, true)) {
     return true;
 }
 
-return false;
+// Unknown URL: answer 404 like the live server (php -S would otherwise show the home page).
+http_response_code(404);
+exit('Not found');

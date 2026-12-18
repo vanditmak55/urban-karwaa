@@ -16,6 +16,10 @@ require __DIR__ . '/../includes/admin_nav.php';
 <script>
 const tripsList = document.getElementById('tripsList');
 
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 function badgeClass(status) {
   if (status === 'enroute') return 'blue';
   if (status === 'completed') return 'green';
@@ -28,10 +32,10 @@ function renderTrips(trips) {
     const seats = (t.seatLayout || []).reduce((a, b) => a + b, 0);
     return `<div class="list-item">
       <div class="grow">
-        <b>${t.driverName || '(unassigned)'}</b>
-        <div class="muted">${t.vehicleDetails || '—'} · Slot ${t.departureSlot || '—'} · ${seats || '—'} seats</div>
+        <b>${esc(t.driverName || '(unassigned)')}</b>
+        <div class="muted">${esc(t.vehicleDetails || '—')} · Slot ${esc(t.departureSlot || '—')} · ${seats || '—'} seats</div>
       </div>
-      <span class="badge ${badgeClass(t.status)}">${t.status || 'scheduled'}</span>
+      <span class="badge ${badgeClass(t.status)}">${esc(t.status || 'scheduled')}</span>
     </div>`;
   }).join('');
 }

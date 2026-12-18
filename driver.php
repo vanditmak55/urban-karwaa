@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/driver_auth.php';
+csrf_check();
+csrf_protect_forms();
 require_driver();
 require_once __DIR__ . '/includes/supabase.php';
 

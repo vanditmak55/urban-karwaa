@@ -8,29 +8,22 @@ if (!defined('SITE_LOADED')) {
             <div class="main-footer-four__shape bw-reveal-left" data-aos="fade" data-aos-once="true">Urban Karwaa</div>
             <div class="container" style="position:relative">
                 <div class="row footer-columns-divided">
-                    <div class="col-md-4 col-xl-4">
+                    <div class="col-md-6 col-xl-6">
                         <div class="footer-widget footer-widget--links" style="text-align:center">
                             <h2 class="footer-widget__title">Quick Link</h2>
                             <ul class="list-unstyled footer-widget__links">
-                                <li><a href="home">Home</a></li>
+                                <li><a href="./">Home</a></li>
                                 <li><a href="about">About</a></li>
                                 <li><a href="faq">FAQs</a></li>
                                 <li><a href="contact">Contact Us</a></li>
                             </ul>
                         </div><!-- /.footer-widget -->
                     </div><!-- /.col-md-4 -->
-                    <div class="col-md-4 col-xl-4">
-                        <div class="footer-widget footer-widget--contact-three" style="text-align:center">
-                            <h2 class="footer-widget__title">Location</h2>
-                            <p class="footer-widget--contact-three__text">19 Washington Square N,<br>New York, NY 10011, USA</p>
-                        </div><!-- /.footer-widget -->
-                    </div><!-- /.col-md-4 -->
-                    <div class="col-md-4 col-xl-4">
+                    <div class="col-md-6 col-xl-6">
                         <div class="footer-widget footer-widget--contact-three" style="text-align:center">
                             <h2 class="footer-widget__title">Get In Touch</h2>
                             <p class="footer-widget--contact-three__text">
-                                <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a><br>
-                                <a href="tel:+1 (235) 614 2188">+1 (234) 568 9900</a>
+                                <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a>
                             </p>
                             <ul class="footer-widget__social" style="margin-top: 20px; justify-content:center;">
                                 <li><a href="https://www.facebook.com/profile.php?id=61590866706076" target="_blank" rel="noopener"><i aria-hidden="true" class="fab fa-facebook-f"></i></a></li>
@@ -63,7 +56,7 @@ if (!defined('SITE_LOADED')) {
             <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
 
             <div class="logo-box">
-                <a href="home" aria-label="logo image" class="brand-logo">
+                <a href="./" aria-label="logo image" class="brand-logo">
                     <img width="44" height="44" src="assets/images/urban-karwaa/logo-icon.png" alt="Urban Karwaa" class="brand-logo__icon">
                     <span class="brand-logo__text-wrap">
                         <span class="brand-logo__text"><span class="brand-logo__text--dark">Urban</span> <span class="brand-logo__text--accent">Karwaa</span></span>
@@ -78,11 +71,7 @@ if (!defined('SITE_LOADED')) {
             <ul class="mobile-nav__contact list-unstyled">
                 <li>
                     <i class="fa fa-envelope"></i>
-                    <a href="mailto:needhelp@urbankarwaa.com">needhelp@urbankarwaa.com</a>
-                </li>
-                <li>
-                    <i class="fa fa-phone-alt"></i>
-                    <a href="tel:666-888-0000">666 888 0000</a>
+                    <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a>
                 </li>
             </ul><!-- /.mobile-nav__contact -->
             <div class="mobile-nav__social">
@@ -123,55 +112,17 @@ if (!defined('SITE_LOADED')) {
         <!-- /.search-popup__content -->
     </div>
     <!-- /.search-popup -->
-    <aside class="sidebar-one">
-        <div class="sidebar-one__overlay"></div>
-        <div class="sidebar-one__content">
-            <div class="sidebar-one__close"><i class="fa fa-times"></i></div>
-            <div class="sidebar-one__logo">
-                <a href="home" aria-label="logo image" class="brand-logo">
-                    <img width="44" height="44" src="assets/images/urban-karwaa/logo-icon.png" alt="Urban Karwaa" class="brand-logo__icon">
-                    <span class="brand-logo__text-wrap">
-                        <span class="brand-logo__text"><span class="brand-logo__text--dark">Urban</span> <span class="brand-logo__text--accent">Karwaa</span></span>
-                        <span class="brand-logo__subtitle">A Piark Tech Company</span>
-                    </span>
-                </a>
-            </div>
-            <p class="sidebar-one__text">
-                Mauris ut enim sit amet lacus ornare ullamcor. Praesent placerat nequ puru rhoncu tincidunt odio ultrices. Sed feugiat feugiat felis.
-            </p>
-            <h4 class="sidebar-one__title">
-                Contact Us
-            </h4>
-            <ul class="sidebar-one__info">
-                <li><span aria-hidden="true" class="fas fa-map-marker-alt"></span>85 Ketch Harbour RoadBensalem, PA 19020</li>
-                <li><span aria-hidden="true" class="fas fa-envelope"></span><a href="mailto:needhelp@company.com">needhelp@company.com</a></li>
-                <li><span aria-hidden="true" class="fas fa-phone-alt"></span><a href="tel:09969569535">099 695 695 35</a></li>
-            </ul>
-            <div class="sidebar-one__social">
-                <a href="https://www.facebook.com/profile.php?id=61590866706076" target="_blank" rel="noopener"><i aria-hidden="true" class="fab fa-facebook-f"></i></a>
-                <a href="https://www.instagram.com/urbankarva?igsh=MTF4OGo5eHcxaTE4bQ%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener"><i aria-hidden="true" class="fab fa-instagram"></i></a>
-                <a href="https://www.linkedin.com/company/urban-karwa/" target="_blank" rel="noopener"><i aria-hidden="true" class="fab fa-linkedin-in"></i></a>
-            </div>
-            <h4 class="sidebar-one__title">Newsletter:</h4>
-            <form data-url="#" class="sidebar-one__newsletter mc-form" novalidate="true">
-                <input type="text" name="EMAIL" placeholder="Email">
-                <button type="submit" class="fas fa-paper-plane">
-                    <span class="sr-only">subscribe now</span>
-                </button>
-            </form>
-        </div>
-    </aside>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.14.0-beta3/js/bootstrap-select.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-daterangepicker/3.1/daterangepicker.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jarallax/2.2.1/jarallax.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js" integrity="sha512-7Pi/otdlbbCR+LnW+F7PwFcSDJOuUJB3OxtEHbg4vSMvzvJjde4Po1v4BR9Gdc9aXNUNFVUY+SK51wWT8WF0Gg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-select/1.14.0-beta3/js/bootstrap-select.min.js" integrity="sha512-yrOmjPdp8qH8hgLfWpSFhC/+R9Cj9USL8uJxYIveJZGAiedxyIxwNw4RsLDlcjNlIRR4kkHaDHSmNHAkxFTmgg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.30.1/moment.min.js" integrity="sha512-QoJS4DOhdmG8kbbHkxmB/rtPdN62cGWXAdAFWWJPvUFF1/zxcPSdAnn4HhYZSIlVoLVEJ0LesfNlusgm2bPfnA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-daterangepicker/3.1/daterangepicker.js" integrity="sha512-nAyaaTbZ7BpQ9HbWB6ZFPav14ekIZ/E1gHU8UC5q3FolFGzCPtFD0Er6VG5otVoWJtVGTenKUGufRjOkrLTyug==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jarallax/2.2.1/jarallax.min.js" integrity="sha512-q3LhUlXpvwtaAgWNbnqlMYe2wu9ELY4OVPxofREHs7zCDhw7YN7S46VOso6US3QgeehHNPh06h6E5/sFIMEDOA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js" integrity="sha512-IsNh5E3eYy3tr/JiX2Yx4vsCujtkhwl7SLqgnwLNgf04Hrt9BT9SXlLlZlWx+OK4ndzAoALhsMNcCmkggjZB1w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js" integrity="sha512-rstIgDs0xPgmG6RX1Aba4KV5cWJbAMcvRCVmglpam9SoHZiUCyQVDdH2LPlxoHtrv17XWblE/V/PP+Tr04hbtA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js" integrity="sha512-bPs7Ae6pVvhOSiIcyUClR7/q2OAsRiovw4vAkX+zJbw3ShAeeqezq50RIIcIURq7Oa20rW2n2q+fyXBNcU9lrw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha512-A7AYk1fGKX6S2SsHywmPkrnzTZHrgiVT7GcQkLGDe2ev0aWb8zejytzS8wjo7PGEXKqJOrjQ4oORtnimIRZBtw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <!-- safety shim: plugins the original paid template bundled that have no reliable CDN build (mailchimp signup, in-view "appear" trigger) -->
     <script>
       (function ($) {
@@ -350,6 +301,9 @@ if (!defined('SITE_LOADED')) {
                 align-items: stretch;
                 text-align: center;
             }
+            .cookie-consent__text {
+                flex: 0 0 auto; /* in a column the 320px basis would become the height */
+            }
             .cookie-consent__actions {
                 justify-content: center;
             }
@@ -358,7 +312,7 @@ if (!defined('SITE_LOADED')) {
     <div id="cookie-consent" class="cookie-consent" role="dialog" aria-live="polite" aria-label="Cookie consent">
         <div class="cookie-consent__inner">
             <p class="cookie-consent__text">
-                We use cookies to improve your experience and understand how our site is used. By continuing, you agree to our use of cookies. Learn more in our <a href="privacy-policy">Privacy Policy</a>.
+                We use cookies to improve your experience and understand how our site is used. Analytics cookies are used only if you accept. Learn more in our <a href="privacy-policy">Privacy Policy</a>.
             </p>
             <div class="cookie-consent__actions">
                 <button type="button" id="cookie-consent-accept" class="cookie-consent__btn cookie-consent__btn--accept">Accept</button>

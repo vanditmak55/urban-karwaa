@@ -5,10 +5,9 @@
 
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/supabase.php';
+require_once __DIR__ . '/security.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+secure_session_start();
 
 function base64url_encode($raw) {
     return rtrim(strtr(base64_encode($raw), '+/', '-_'), '=');
@@ -50,7 +49,8 @@ function driver_exchange_code($code) {
     unset($_SESSION['driver_code_verifier']);
 
     if ($res['status'] >= 400 || empty($res['body']['access_token'])) {
-        throw new Exception('Google sign-in failed: ' . json_encode($res['body']));
+        error_log('Google sign-in failed: ' . json_encode($res['body']));
+        throw new Exception('Google sign-in failed. Please try again.');
     }
     return $res['body'];
 }
@@ -65,7 +65,8 @@ function driver_session_from_access_token($accessToken) {
     $headers = ['apikey: ' . SUPABASE_ANON_KEY, 'Authorization: Bearer ' . $accessToken];
     $res = supabase_curl($url, 'GET', $headers);
     if ($res['status'] >= 400 || empty($res['body']['id'])) {
-        throw new Exception('Could not verify Google sign-in: ' . json_encode($res['body']));
+        error_log('Could not verify Google sign-in: ' . json_encode($res['body']));
+        throw new Exception('Could not verify Google sign-in. Please try again.');
     }
     return ['access_token' => $accessToken, 'user' => $res['body']];
 }
@@ -89,6 +90,35 @@ function driver_logout() {
 function require_driver() {
     if (empty($_SESSION['driver']['id'])) {
         header('Location: driver-login.php');
+        exit;
+    }
+}
+
+// A driver may only work on a route assigned to them (same rule as driver/trip.php).
+function driver_can_access_route($route) {
+    $userId = $_SESSION['driver']['id'] ?? '';
+    if (!$userId || !$route) return false;
+    if (!empty($route['driverId']) && $route['driverId'] === $userId) return true;
+    if (empty($route['driverPhone'])) return false;
+    $rows = sb_select('drivers', 'select=phoneNumber&id=eq.' . urlencode($userId));
+    return !empty($rows) && $rows[0]['phoneNumber'] === $route['driverPhone'];
+}
+
+// Stops the request unless the trip belongs to this driver or to one of their routes.
+function driver_require_trip($tripId) {
+    $rows = sb_select('shuttleTrips', 'select=routeId,driverId&tripId=eq.' . urlencode($tripId));
+    $trip = $rows[0] ?? null;
+    $allowed = false;
+    if ($trip) {
+        $allowed = !empty($trip['driverId']) && $trip['driverId'] === ($_SESSION['driver']['id'] ?? '');
+        if (!$allowed) {
+            $routes = sb_select('shuttleRoutes', 'select=*&id=eq.' . urlencode($trip['routeId']));
+            $allowed = driver_can_access_route($routes[0] ?? null);
+        }
+    }
+    if (!$allowed) {
+        http_response_code(403);
+        echo json_encode(['error' => 'You are not assigned to this trip.']);
         exit;
     }
 }

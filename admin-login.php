@@ -10,11 +10,14 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'] ?? '';
     $password = $_POST['password'] ?? '';
-    if (admin_attempt_login($email, $password)) {
+    if (!rate_limit('admin_login', 10, 900)) {
+        $error = 'Too many attempts. Please wait 15 minutes and try again.';
+    } elseif (admin_attempt_login($email, $password)) {
         header('Location: admin.php');
         exit;
+    } else {
+        $error = 'Invalid email or password.';
     }
-    $error = 'Invalid email or password.';
 }
 ?>
 <!DOCTYPE html>

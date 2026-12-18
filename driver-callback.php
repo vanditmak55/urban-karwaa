@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/driver_auth.php';
+csrf_check();
+csrf_protect_forms();
 
 function driver_start_session_and_redirect($session) {
     $_SESSION['driver'] = [

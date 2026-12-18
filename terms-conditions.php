@@ -5,9 +5,9 @@ include 'includes/header.php';
         <section class="page-header">
             <div class="page-header__bg" style="background-image: url(assets/images/urban-karwaa/blog-list-hero.png);"></div><!-- /.page-header__bg -->
             <div class="container">
-                <h2 class="page-header__title bw-split-in-right">Terms &amp; Conditions</h2>
+                <h1 class="page-header__title bw-split-in-right">Terms &amp; Conditions</h1>
                 <ul class="hyperfly-breadcrumb list-unstyled">
-                    <li><a href="index.php">Urban Karwaa</a></li>
+                    <li><a href="./">Urban Karwaa</a></li>
                     <li><span>Terms &amp; Conditions</span></li>
                 </ul><!-- /.thm-breadcrumb list-unstyled -->
             </div><!-- /.container -->
@@ -26,36 +26,33 @@ include 'includes/header.php';
                             <h4 class="about-inner__tab_content__title">2. Bookings and Passes</h4>
                             <p>
                                 Rides and passes (daily, weekly, monthly, or corporate contracts) are confirmed once payment or contract sign-off
-                                is complete. [Insert booking confirmation process — e.g. SMS/email confirmation, seat allocation.]
+                                is complete. Our team confirms the details of your booking with you.
                             </p>
 
                             <h4 class="about-inner__tab_content__title">3. Payment</h4>
                             <p>
-                                [Insert accepted payment methods, billing cycle for passes, and corporate invoicing terms.]
+                                Email <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a> for the accepted payment methods, pass billing and corporate invoicing terms.
                             </p>
 
                             <h4 class="about-inner__tab_content__title">4. Cancellations and Refunds</h4>
                             <p>
-                                [Insert real cancellation window, refund eligibility, and no-show policy.]
+                                Email <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a> for the current cancellation and refund terms before you book.
                             </p>
 
                             <h4 class="about-inner__tab_content__title">5. Rider Conduct</h4>
                             <p>
                                 Riders are expected to be at the designated pickup point on time and to treat drivers and fellow passengers with
-                                respect. Urban Karwaa reserves the right to suspend service to riders who violate this policy. [Insert any
-                                additional conduct rules — e.g. smoking, food/drink, luggage limits.]
+                                respect. Urban Karwaa reserves the right to suspend service to riders who violate this policy.
                             </p>
 
                             <h4 class="about-inner__tab_content__title">6. Vehicle and Safety</h4>
                             <p>
-                                Urban Karwaa vehicles are maintained and inspected on a regular schedule. [Insert real inspection frequency,
-                                driver verification process, and insurance coverage details.]
+                                Urban Karwaa vehicles are maintained and inspected on a regular schedule.
                             </p>
 
                             <h4 class="about-inner__tab_content__title">7. Changes to Routes and Schedules</h4>
                             <p>
-                                Urban Karwaa may adjust routes, pickup points, or timings with reasonable notice to riders. [Insert real notice
-                                period.]
+                                Urban Karwaa may adjust routes, pickup points, or timings with reasonable notice to riders.
                             </p>
 
                             <h4 class="about-inner__tab_content__title">8. Limitation of Liability</h4>

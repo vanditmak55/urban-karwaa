@@ -150,6 +150,10 @@ window.onMapsReady = function (cb) { if (window._mapsReady) cb(); else window._m
   const mapCard = document.getElementById('mapCard');
   const etaText = document.getElementById('etaText');
 
+  function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
   function renderManifest() {
     const body = document.getElementById('manifestBody');
     const total = document.getElementById('manifestTotal');
@@ -162,8 +166,8 @@ window.onMapsReady = function (cb) { if (window._mapsReady) cb(); else window._m
     body.innerHTML = bookings.map(b => {
       const fare = segmentFare(b.boardingStopId, b.dropStopId);
       sumFare += fare;
-      return `<tr><td>${b.userName || '—'}</td><td>${b.userPhone || '—'}</td><td>${stopName(b.boardingStopId)}</td>
-        <td>${stopName(b.dropStopId)}</td><td>${seatLabelFromId(b.seatId)}</td><td>₹${fare}</td></tr>`;
+      return `<tr><td>${esc(b.userName || '—')}</td><td>${esc(b.userPhone || '—')}</td><td>${esc(stopName(b.boardingStopId))}</td>
+        <td>${esc(stopName(b.dropStopId))}</td><td>${esc(seatLabelFromId(b.seatId))}</td><td>₹${fare}</td></tr>`;
     }).join('');
     total.textContent = `${bookings.length} passenger${bookings.length === 1 ? '' : 's'} · ₹${sumFare} total fare`;
   }

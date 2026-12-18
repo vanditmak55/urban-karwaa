@@ -16,7 +16,7 @@ try {
         <section class="main-slider-four" id="home">
             <div class="main-slider-four__shape-two"></div>
             <div class="main-slider-four__shape-one"></div>
-            <h2 class="main-slider-four__title bw-split-in-right" data-aos="fade-left">A Calmer Way to Work</h2><!-- slider-title -->
+            <h1 class="main-slider-four__title bw-split-in-right" data-aos="fade-left">A Calmer Way to Work</h1><!-- slider-title -->
             <div class="main-slider-four__image bw-reveal-top" id="heroImage" data-aos="fade">
                 <img src="assets/images/urban-karwaa/van-livery-top.png" alt="Urban Karwaa van livery">
             </div>

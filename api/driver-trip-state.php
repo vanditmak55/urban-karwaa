@@ -8,10 +8,12 @@ $tripId = $_GET['tripId'] ?? '';
 if (!$tripId) { http_response_code(400); echo json_encode(['error' => 'tripId required']); exit; }
 
 try {
+    driver_require_trip($tripId);
     $trip = trip_get($tripId);
     $bookings = $trip ? bookings_for_trip($tripId) : [];
     echo json_encode(['trip' => $trip, 'bookings' => $bookings]);
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['error' => $e->getMessage()]);
+    error_log($e->getMessage());
+    echo json_encode(['error' => 'Something went wrong. Please try again.']);
 }

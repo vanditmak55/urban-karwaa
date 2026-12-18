@@ -9,9 +9,11 @@ $tripId = $data['tripId'] ?? '';
 if (!$tripId) { http_response_code(400); echo json_encode(['error' => 'tripId required']); exit; }
 
 try {
+    driver_require_trip($tripId);
     trip_complete($tripId);
     echo json_encode(['ok' => true]);
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['error' => $e->getMessage()]);
+    error_log($e->getMessage());
+    echo json_encode(['error' => 'Something went wrong. Please try again.']);
 }

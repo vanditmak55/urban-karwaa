@@ -5,9 +5,9 @@ include 'includes/header.php';
         <section class="page-header">
             <div class="page-header__bg" style="background-image: url(assets/images/urban-karwaa/blog-list-hero.png);"></div><!-- /.page-header__bg -->
             <div class="container">
-                <h2 class="page-header__title bw-split-in-right">Privacy Policy</h2>
+                <h1 class="page-header__title bw-split-in-right">Privacy Policy</h1>
                 <ul class="hyperfly-breadcrumb list-unstyled">
-                    <li><a href="index.php">Urban Karwaa</a></li>
+                    <li><a href="./">Urban Karwaa</a></li>
                     <li><span>Privacy Policy</span></li>
                 </ul><!-- /.thm-breadcrumb list-unstyled -->
             </div><!-- /.container -->
@@ -29,35 +29,34 @@ include 'includes/header.php';
                                 <li><i aria-hidden="true" class="fas fa-check"></i>To confirm and manage your bookings and shuttle passes</li>
                                 <li><i aria-hidden="true" class="fas fa-check"></i>To contact you about your route, schedule, or account</li>
                                 <li><i aria-hidden="true" class="fas fa-check"></i>To improve our service and routes</li>
-                                <li><i aria-hidden="true" class="fas fa-check"></i>[Insert any additional uses — e.g. marketing communications, only if opted in]</li>
                             </ul>
 
                             <h4 class="about-inner__tab_content__title">3. Cookies</h4>
                             <p>
                                 Our website uses cookies to remember preferences and understand how the site is used. See our Cookie Consent
-                                banner for details and choices.
+                                banner for details and choices. If you accept, we use Google Analytics to count visits and see which pages are used.
+                                Google Analytics does not load if you decline.
                             </p>
 
                             <h4 class="about-inner__tab_content__title">4. Sharing Your Information</h4>
                             <p>
-                                [Insert any third parties data is shared with — e.g. payment processors, analytics providers, corporate contract
-                                partners for billing purposes — and confirm none of this data is sold.]
+                                We use service providers to run this website, including Supabase (database hosting), Google Analytics (only if you accept cookies)
+                                and Google Maps (route and location features).
                             </p>
 
                             <h4 class="about-inner__tab_content__title">5. Data Retention</h4>
                             <p>
-                                [Insert how long booking and contact data is kept, and when it's deleted.]
+                                Email <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a> to ask how long your booking and contact data is kept.
                             </p>
 
                             <h4 class="about-inner__tab_content__title">6. Your Rights</h4>
                             <p>
-                                [Insert how a rider can request access to, correction of, or deletion of their personal data, per applicable
-                                Indian data protection law.]
+                                You can ask to see, correct or delete your personal data by emailing <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a>.
                             </p>
 
                             <h4 class="about-inner__tab_content__title">7. Contact</h4>
                             <p>
-                                Questions about this policy can be sent to [privacy/support email].
+                                Questions about this policy can be sent to <a href="mailto:supporturbankarwaa@gmail.com">supporturbankarwaa@gmail.com</a>.
                             </p>
                         </div>
                     </div>

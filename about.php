@@ -5,9 +5,9 @@ include 'includes/header.php';
         <section class="page-header">
             <div class="page-header__bg" style="background-image: url(assets/images/urban-karwaa/about-hero.png);"></div><!-- /.page-header__bg -->
             <div class="container">
-                <h2 class="page-header__title bw-split-in-right">About Company</h2>
+                <h1 class="page-header__title bw-split-in-right">About Company</h1>
                 <ul class="hyperfly-breadcrumb list-unstyled">
-                    <li><a href="index.php">Urban Karwaa</a></li>
+                    <li><a href="./">Urban Karwaa</a></li>
                     <li><span>About Company</span></li>
                 </ul><!-- /.thm-breadcrumb list-unstyled -->
             </div><!-- /.container -->

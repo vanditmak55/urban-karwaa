@@ -11,25 +11,6 @@ define('SITE_LOADED', true);
 // the requested URL path is.
 $siteBaseUrl = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/') . '/';
 
-require_once __DIR__ . '/env.php';
-$siteUrl = rtrim(env('SITE_URL', 'https://urbankarwaa.arkinfosoft.in'), '/');
-$seoPages = [
-    'index' => ['home', 'Urban Karwaa is a premium office shuttle service for working professionals: fixed routes, punctual pickups and a comfortable, stress-free daily commute.'],
-    'about' => ['about', 'Learn about Urban Karwaa, a professionally managed shared commuting service running scheduled minibuses on busy office corridors.'],
-    'contact' => ['contact', 'Share your daily commute with Urban Karwaa and our team will suggest the best shuttle, route and shift schedule for your workday.'],
-    'faq' => ['faq', 'Answers about booking an Urban Karwaa office shuttle, daily, weekly and monthly passes, corporate contracts, vehicles and timings.'],
-    'blog-list-right' => ['blog-list-right', 'Insights from Urban Karwaa on office commuting, shared mobility and making the daily journey to work easier.'],
-    'privacy-policy' => ['privacy-policy', 'How Urban Karwaa collects, uses and protects your personal information.'],
-    'terms-conditions' => ['terms-conditions', 'Terms and conditions for using Urban Karwaa commuting services.'],
-];
-$seoPage = basename($_SERVER['SCRIPT_NAME'], '.php');
-[$seoPath, $seoDescription] = $seoPages[$seoPage] ?? [null, $seoPages['index'][1]];
-if ($seoPage === 'blog-details' && !empty($article)) {
-    $seoPath = 'blog/' . rawurlencode($article['slug'] ?: $article['id']);
-    $seoDescription = mb_substr(trim($article['summary'] ?: $article['body'] ?: $pageTitle), 0, 160);
-}
-$seoCanonical = $seoPath === null ? null : $siteUrl . '/' . $seoPath;
-$googleVerification = env('GOOGLE_SITE_VERIFICATION', '');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -38,48 +19,11 @@ $googleVerification = env('GOOGLE_SITE_VERIFICATION', '');
     <meta charset="UTF-8" />
     <base href="<?php echo htmlspecialchars($siteBaseUrl); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><?php echo htmlspecialchars($pageTitle); ?></title>
     <!-- favicons Icons -->
     <link rel="apple-touch-icon" sizes="180x180" href="assets/images/urban-karwaa/favicon-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="assets/images/urban-karwaa/favicon-icon.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/images/urban-karwaa/favicon-icon.png" />
-    <link rel="manifest" href="assets/images/favicons/site.webmanifest" />
-    <meta name="description" content="<?php echo htmlspecialchars($seoDescription); ?>" />
-<?php if ($seoCanonical): ?>
-    <link rel="canonical" href="<?php echo htmlspecialchars($seoCanonical); ?>" />
-    <meta property="og:url" content="<?php echo htmlspecialchars($seoCanonical); ?>" />
-<?php else: ?>
-    <meta name="robots" content="noindex" />
-<?php endif; ?>
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Urban Karwaa" />
-    <meta property="og:title" content="<?php echo htmlspecialchars($pageTitle); ?>" />
-    <meta property="og:description" content="<?php echo htmlspecialchars($seoDescription); ?>" />
-<?php if ($googleVerification !== ''): ?>
-    <meta name="google-site-verification" content="<?php echo htmlspecialchars($googleVerification); ?>" />
-<?php endif; ?>
-<?php $gaId = env('GA_MEASUREMENT_ID', 'G-F3EGJ5SG8N'); if (preg_match('/^G-[A-Z0-9]+$/', $gaId)): ?>
-    <script>
-    // Google Analytics loads only after the visitor accepts the cookie banner.
-    (function () {
-        function loadAnalytics() {
-            if (window.gtag) return;
-            var s = document.createElement('script');
-            s.async = true;
-            s.src = 'https://www.googletagmanager.com/gtag/js?id=<?php echo $gaId; ?>';
-            document.head.appendChild(s);
-            window.dataLayer = window.dataLayer || [];
-            window.gtag = function () { window.dataLayer.push(arguments); };
-            window.gtag('js', new Date());
-            window.gtag('config', '<?php echo $gaId; ?>');
-        }
-        if (/(?:^|; )uk_cookie_consent=accepted/.test(document.cookie)) loadAnalytics();
-        document.addEventListener('click', function (e) {
-            if (e.target.closest && e.target.closest('#cookie-consent-accept')) loadAnalytics();
-        });
-    })();
-    </script>
-<?php endif; ?>
+<?php require __DIR__ . '/seo-head.php'; ?>
 
     <!-- fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com/">
@@ -115,7 +59,7 @@ $googleVerification = env('GOOGLE_SITE_VERIFICATION', '');
         <header class="main-header main-header--three sticky-header sticky-header--normal">
             <div class="main-header__inner">
                 <div class="main-header__logo">
-                    <a href="home" class="brand-logo">
+                    <a href="./" class="brand-logo">
                         <img src="assets/images/urban-karwaa/logo-icon.png" alt="Urban Karwaa" width="44" height="44" class="brand-logo__icon">
                         <span class="brand-logo__text-wrap">
                             <span class="brand-logo__text"><span class="brand-logo__text--dark">Urban</span> <span class="brand-logo__text--accent">Karwaa</span></span>
@@ -127,7 +71,7 @@ $googleVerification = env('GOOGLE_SITE_VERIFICATION', '');
                     <ul class="main-menu__list">
 
 
-                        <li><a href="home">Home</a></li>
+                        <li><a href="./">Home</a></li>
 
                         <!-- Services nav item (commented out for now -- not needed currently, re-enable by removing this comment wrapper when needed again)
                         <li class="dropdown">
@@ -201,11 +145,6 @@ $googleVerification = env('GOOGLE_SITE_VERIFICATION', '');
                         <span></span>
                         <span></span>
                     </div><!-- /.mobile-nav__toggler -->
-                    <div class="main-header--three__info">
-                        <span class="main-header--three__info__icon"><i aria-hidden="true" class="fas fa-phone"></i></span>
-                        <span class="main-header--three__info__text">Customer Care</span>
-                        <a href="tel:+12356142188">+1 235 614 2188</a>
-                    </div>
                 </div><!-- /.main-header__right -->
             </div><!-- /.main-header__inner -->
         </header><!-- /.main-header -->

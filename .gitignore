@@ -8,3 +8,6 @@ urban karwaa redesign 2/includes/config.php
 *.log
 .claude/*
 !.claude/skills/
+
+# audit notes and reports (may describe open weaknesses; repo is public)
+.site-cycle/

@@ -26,7 +26,14 @@ if ($slug) {
     }
 }
 
-$pageTitle = ($article['title'] ?? 'Blog Details') . " || Urban Karwaa";
+$pageTitle = ($article['title'] ?? 'Blog Details') . " | Urban Karwaa";
+if ($article) {
+    $seoOverride = [
+        'path'        => 'blog/' . rawurlencode($article['slug'] ?: $article['id']),
+        'title'       => $pageTitle,
+        'description' => mb_substr(trim($article['summary'] ?: $article['body'] ?: $article['title']), 0, 160),
+    ];
+}
 include 'includes/header.php';
 ?>
         <section class="blog-details">
@@ -48,7 +55,7 @@ include 'includes/header.php';
                     ?>
                         <?php if (!empty($article['coverImage'])): ?>
                         <div class="blog-details__image">
-                            <img src="data:image/jpeg;base64,<?php echo $article['coverImage']; ?>" alt="<?php echo htmlspecialchars($article['title']); ?>">
+                            <img src="data:image/jpeg;base64,<?php echo htmlspecialchars($article['coverImage']); ?>" alt="<?php echo htmlspecialchars($article['title']); ?>">
                         </div><!-- /.blog-details__image -->
                         <?php endif; ?>
                         <div class="blog-details__content">

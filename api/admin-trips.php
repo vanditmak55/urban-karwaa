@@ -8,5 +8,6 @@ try {
     echo json_encode(sb_select('shuttleTrips', 'select=*'));
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['error' => $e->getMessage()]);
+    error_log($e->getMessage());
+    echo json_encode(['error' => 'Something went wrong. Please try again.']);
 }
